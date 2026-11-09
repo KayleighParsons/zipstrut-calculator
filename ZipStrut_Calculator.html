@@ -265,7 +265,17 @@ ACCS.forEach(function(a){accQtys[a.code]=0;});
 // ── GOOGLE SHEETS LOADING ─────────────────────────────────────────────────────
 // Uses the Google Visualization JSON feed — this is the same method that works
 // for the customer map. No CORS proxy needed. Works on GitHub Pages.
+// Read the published CSV directly first: Google allows this from any page, so no proxy is needed.
 function loadSheet(){
+  setStatus('spin','Loading from Google Sheets…');
+  var csvUrl='https://docs.google.com/spreadsheets/d/e/'+EID+'/pub?gid='+GID+'&single=true&output=csv';
+  fetch(csvUrl,{cache:'no-store'})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+    .then(function(t){parseCSV(t);})
+    .catch(function(){loadSheetGviz();});
+}
+
+function loadSheetGviz(){
   setStatus('spin','Loading from Google Sheets…');
   // Remove any previous script tag
   var old=document.getElementById('_gsFeed');
@@ -328,11 +338,14 @@ function loadViaProxy(){
 }
 
 function parseCSV(text){
-  var rawLines=text.trim().split('\n');
+  var rawLines=text.replace(/\r/g,'').trim().split('\n');
   if(!rawLines.length){setStatus('err','Sheet appears empty.');return;}
-  var headers=splitCSV(rawLines[0]);
+  // The sheet has a title and a note above the column headings, so find the headings row.
+  var h=0;
+  for(var k=0;k<Math.min(rawLines.length,10);k++){if(/(^|,)"?(Pro Code|Product Code|Code)"?(,|$)/.test(rawLines[k])){h=k;break;}}
+  var headers=splitCSV(rawLines[h]).map(function(x){return x.trim();});
   var found=0;
-  for(var i=1;i<rawLines.length;i++){
+  for(var i=h+1;i<rawLines.length;i++){
     if(!rawLines[i].trim())continue;
     var vals=splitCSV(rawLines[i]);
     var o={};
