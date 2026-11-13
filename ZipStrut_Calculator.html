@@ -90,7 +90,6 @@ body{font-family:Arial,sans-serif;background:#f0f0f0;min-height:100vh;padding:20
 .sfx{position:relative;display:inline-flex;align-items:center;width:100%}
 .sfx span{position:absolute;right:10px;font-size:14px;color:#888;pointer-events:none}
 .sfx input{width:100%;padding-right:28px}
-.disc-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .infobox{background:#fff8f0;border-left:3px solid #FF8200;padding:10px 14px;font-size:13px;color:#666;margin-bottom:14px;border-radius:0 4px 4px 0}
 .footer{padding:12px 24px;display:flex;justify-content:space-between;align-items:center;background:#f5f5f5;border-top:1px solid #e0e0e0;flex-wrap:wrap;gap:8px}
 .footer-note{font-size:12px;color:#888}
@@ -185,13 +184,6 @@ body{font-family:Arial,sans-serif;background:#f0f0f0;min-height:100vh;padding:20
     <div class="field">
       <label>Customer discount (%)</label>
       <div class="sfx"><input type="number" id="setDiscount" value="40" min="0" max="100" step="1" oninput="updateFooter()"><span>%</span></div>
-      <div class="disc-btns">
-        <button class="btn ghost" onclick="setDisc(0)">0% list</button>
-        <button class="btn ghost" onclick="setDisc(20)">20%</button>
-        <button class="btn ghost" onclick="setDisc(30)">30%</button>
-        <button class="btn ghost" onclick="setDisc(40)">40% trade</button>
-        <button class="btn ghost" onclick="setDisc(50)">50%</button>
-      </div>
     </div>
     <div class="field">
       <label>Labour rate (per hour)</label>
