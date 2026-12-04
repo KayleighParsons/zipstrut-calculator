@@ -535,6 +535,7 @@ function renderSummary(){
 
 function printQuote(){
   renderSummary();
+  try { if (window.ZCUsage) ZCUsage.track('calculation', 'print'); } catch (e) {}
   var c=document.getElementById('quotePrint');
   if(!c){alert('Add drops first, then go to the Quote tab.');return;}
   var w=window.open('','_blank','width=800,height=700');
@@ -542,6 +543,7 @@ function printQuote(){
   w.document.close();
 }
 function emailQuote(){
+  try { if (window.ZCUsage) ZCUsage.track('calculation', 'email'); } catch (e) {}
   var t=calcTotals(),disc=getDisc();
   var cust=document.getElementById('custName').value||'Customer',proj=document.getElementById('projName').value||'Project';
   if(!lines.length){alert('Add drops before emailing a quote.');return;}
@@ -559,5 +561,6 @@ function emailQuote(){
 renderDrops();renderAcc();updateFooter();
 loadSheet();
 </script>
+<script src="https://kayleighparsons.github.io/MarketingTracker/zc-usage.js" data-tool="zip-strut-calculator"></script>
 </body>
 </html>
